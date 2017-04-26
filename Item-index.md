@@ -19,7 +19,7 @@ Draws a simple circle.
 
 Draws a simple axis-aligned rectangle.
 
-* ******svg tag:****** circle
+* ******svg tag:****** rect
 * ******style:******
   * `x`, `y`: coordinates of the center (can be edited by a parent element)
   * `offsetx`, `offsety`: additional shift (default: 0,0)
@@ -41,5 +41,5 @@ A group of element (the default internal node).
 
 * ******tag:****** g
 * ******style:******
-  * x,y: coordinates
+  * `x`,`y`: coordinates
 
