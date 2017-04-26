@@ -88,12 +88,14 @@ Adds a simple svg text box. There are two options:
 * ******svg tag:****** text
 * ******style:******
   * `x`, `y`: coordinates of the starting point (can be edited by a parent element)
+  * `text`: text contents when there is no included `tspan`
   * `color`: text color (default: black) 
   * `size`: font size
   * `font`: font family name, e.g. "serif", "sans", ...
   * `weight`: font weight, e.g. "bold"
   * `cursor`: cursor shape when hovering the text (default: pointer)
   * `select`: boolean: is text selectable? (default: none)
+
 
 ## `tspan`
 
@@ -123,7 +125,7 @@ A group of items (the default internal node). all children coordinates are given
 
 ##  `transform`
 
-A group of items (the default internal node). all children coordinates are given relatively to the origin.
+Same as `g`, with additional transformation properties. Should only be used when necessary, since the bounding-box is harder to compute.
 
 * ******svg tag:****** g
 * ******style:******
