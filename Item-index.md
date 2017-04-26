@@ -30,6 +30,84 @@ Draws a simple axis-aligned rectangle.
   * `stroke-width`: stroke width, or browser default if `null` (default: `null`)
   * `dash`: stroke dash array, e.g. "5,2" for 5pt dash and 2pt gap. Solid line if `null`. (default: `null`)
 
+## `path`
+
+Draws a curve or polygon
+* ******svg tag:****** path
+* ******style:******
+  * `x`, `y`: coordinates of the origin (can be edited by a parent element)
+  * `d`: path description (see svg spec.)
+  * `fill`: fill color or `null` for none  (default: white) 
+  * `opacity`: opacity of the element (default: 1)
+  * `stroke`: stroke color, or copy `fill` value color if `null` (default: black)
+  * `stroke-width`: stroke width, or browser default if `null` (default: `null`)
+  * `dash`: stroke dash array, e.g. "5,2" for 5pt dash and 2pt gap. Solid line if `null`. (default: `null`)
+
+## `svgimage`
+
+Adds an image element in the svg tree. Should not be used or edited directly, use `image` instead
+
+## `image`
+
+Draws an image from an external file.
+
+* ******svg tag:****** g + image
+* ******style:******
+  * `x`, `y`: coordinates of the center (can be edited by a parent element)
+  * `width`, `height`: fixed dimensions, or null otherwise (default: null). 
+  * `maxWidth`, `maxHeight`: upper-bounds on the dimensions (default: 350,250)
+  * `scale`: scale factor (applies after image dimensions are computed), null or 0 is interpreted as no scaling (default: null)
+  * `rotate`: rotation angle around the center (default: 0)
+* **method:** 
+  * `i.url(link)`: loads the image from the given link
+* **behavior:**
+  * dimensions are a priori computed wrt. the image's own dimensions
+  * if one of `width` or `height` is set: scale up or down the image to fit the dimension
+  * if both `width` and `height` are set: deform the image to given dimensions
+  * if none are set: scale down the image to fit within `maxWidth` and `maxHeight`
+
+
+# Text items
+
+
+## `text`
+Print paragraphs
+
+* ******svg tag:****** g
+* ******style:******
+* **methods:**
+  * `i.np(str)`: prints string `str` at the end of the paragraph.
+
+
+## `svgtext`
+
+Adds a simple svg text box. There are two options:
+* without children: one-liner, set the text with `text` style attribute
+* with `tspan` children: the text style is ignored
+
+* ******svg tag:****** text
+* ******style:******
+  * `x`, `y`: coordinates of the starting point (can be edited by a parent element)
+  * `color`: text color (default: black) 
+  * `size`: font size
+  * `font`: font family name, e.g. "serif", "sans", ...
+  * `weight`: font weight, e.g. "bold"
+  * `cursor`: cursor shape when hovering the text (default: pointer)
+  * `select`: boolean: is text selectable? (default: none)
+
+## `tspan`
+
+Adds an svg `tspan` element, i.e. a span of text within an actual `text` element. 
+
+* ******svg tag:****** text
+* ******style:******
+  * `dx`, `dy`: relative coordinates of the tspan wrt. the end of the previous one (see svg spec.)
+  * `color`: text color (default: black) 
+  * `size`: font size
+  * `font`: font family name, e.g. "serif", "sans", ...
+  * `weight`: font weight, e.g. "bold"
+
+
 
 
 
@@ -37,9 +115,49 @@ Draws a simple axis-aligned rectangle.
 
 ##  `g`
 
-A group of element (the default internal node).
+A group of items (the default internal node). all children coordinates are given relatively to the origin.
 
-* ******tag:****** g
+* ******svg tag:****** g
 * ******style:******
-  * `x`,`y`: coordinates
+  * `x`,`y`: coordinates of the origin (default: 0,0)
+
+##  `transform`
+
+A group of items (the default internal node). all children coordinates are given relatively to the origin.
+
+* ******svg tag:****** g
+* ******style:******
+  * `x`,`y`: coordinates of the origin (default: 0,0)
+  * `scale`: scale factor of the contents, null or 0 is interpreted as no scaling (default: null)
+  * `rotate`: rotation angle around the origin (default: 0)
+
+
+##  `vector` or `verticalVector`
+
+Arrange children in a vertical array.
+
+* ******svg tag:****** g
+* ******style:******
+  * `x`,`y`: coordinates of the center (default: 0,0)
+
+
+##  `horizontalVector`
+
+Arrange children in a horizontal array.
+
+* ******svg tag:****** g
+* ******style:******
+  * `x`,`y`: coordinates of the center (default: 0,0)
+
+## `array`
+arrange items in an array
+
+* ******svg tag:****** g
+* ******style:******
+
+
+
+
+
+
 
