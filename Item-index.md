@@ -70,13 +70,13 @@ Draws an image from an external file.
 # Text items
 
 
-## `text`
+## `writer`
 Print paragraphs
 
 * ******svg tag:****** g
 * ******style:******
 * **methods:**
-  * `i.np(str)`: prints string `str` at the end of the paragraph.
+  * `i.write(str)`: prints string `str` at the end of the paragraph. See [[Text format]] for styling/array/... syntax.
 
 
 ## `svgtext`
@@ -101,7 +101,7 @@ Adds a simple svg text box. There are two options:
 
 Adds an svg `tspan` element, i.e. a span of text within an actual `text` element. 
 
-* ******svg tag:****** text
+* ******svg tag:****** tspan
 * ******style:******
   * `dx`, `dy`: relative coordinates of the tspan wrt. the end of the previous one (see svg spec.)
   * `color`: text color (default: black) 
@@ -153,6 +153,13 @@ Arrange children in a horizontal array.
 
 ## `array`
 arrange items in an array
+
+* ******svg tag:****** g
+* ******style:******
+
+#Graph-related items
+## `graph`
+Draws a graph
 
 * ******svg tag:****** g
 * ******style:******
