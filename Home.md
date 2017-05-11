@@ -7,4 +7,7 @@ Main pages:
 * [[Item index]]
 * [[Frame styles index]]
 * [[Item decorations index]]
+* [[Box model]]
+* [[Text format]]
+
 
