@@ -1,5 +1,5 @@
 
-# Visible items
+# Basic shapes
 ## `circle` (or `circ`)
 
 Draws a simple circle.
